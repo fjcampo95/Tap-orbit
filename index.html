@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Tap Orbit — juega gratis</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#071026"/>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="left">
+        <button id="menuBtn" class="iconBtn" aria-label="menu">☰</button>
+        <h1>Tap Orbit</h1>
+      </div>
+      <div class="right">
+        <div id="best">Best: <span id="bestScore">0</span></div>
+      </div>
+    </header>
+
+    <main>
+      <div id="canvasWrap">
+        <canvas id="gameCanvas" aria-label="Tap Orbit game canvas"></canvas>
+        <div id="particleLayer"></div>
+      </div>
+
+      <div id="hud">
+        <div class="scores">
+          <div id="score">0</div>
+          <div id="mult">x1</div>
+        </div>
+        <div class="controls">
+          <button id="playBtn" class="big">Jugar</button>
+          <button id="donateBtn" class="ghost">Donar</button>
+        </div>
+        <div id="installPrompt" style="display:none;">
+          <button id="installBtn" class="small">Instalar</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <small>Tap Orbit — Hypercasual PWA. Hecho para instalar en móvil.</small>
+    </footer>
+
+    <div id="gameOver" class="overlay" style="display:none;">
+      <div class="panel">
+        <h2>Game Over</h2>
+        <p>Puntaje: <span id="finalScore">0</span></p>
+        <p>Multiplicador: <span id="finalMult">x1</span></p>
+        <div class="goBtns">
+          <button id="retryBtn">Volver a jugar</button>
+          <button id="shareBtn">Compartir</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="menu" class="overlay" style="display:none;">
+      <div class="panel">
+        <h2>Opciones</h2>
+        <div class="option">
+          <label><input type="checkbox" id="soundToggle" checked /> Sonidos</label>
+        </div>
+        <div class="option">
+          <label><input type="checkbox" id="vibToggle" checked /> Vibración</label>
+        </div>
+        <div class="option">
+          <label><input type="checkbox" id="showTutorial" /> Mostrar tutorial al iniciar</label>
+        </div>
+        <div class="goBtns">
+          <button id="closeMenu">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tutorial" class="overlay" style="display:none;">
+      <div class="panel">
+        <h2>Cómo jugar</h2>
+        <ol style="text-align:left">
+          <li>Toca la pantalla para invertir la órbita y ganar impulso.</li>
+          <li>Recolecta estrellas y evita obstáculos.</li>
+          <li>Cuanto más tiempo sobrevivas, más rápido será y más puntuación obtendrás.</li>
+        </ol>
+        <div class="goBtns">
+          <button id="gotIt">Entendido</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    // donate button points to PayPal hosted_button_id placeholder
+    document.getElementById('donateBtn').addEventListener('click', ()=> {
+      window.open('https://www.paypal.com/donate?hosted_button_id=REPLACE_WITH_YOURS', '_blank');
+    });
+  </script>
+</body>
+</html>
